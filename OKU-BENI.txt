@@ -1,0 +1,8 @@
+STARİNO – site dosyaları
+
+Bu klasörün içindekilerin tamamı bir site barındırma hizmetine (örneğin GitHub Pages) olduğu gibi yüklenir. Ana sayfa index.html dosyasıdır.
+
+- Bilgisayarda index.html dosyasına çift tıklarsanız sayfa açılır ama sesler çalmaz; sesler ancak site internete yüklenince çalışır.
+- Üyelik ve reklam yoktur. Çocuk adları, fotoğraflar ve cevaplar yalnızca kullanılan cihazda tutulur.
+- Site açıldıktan sonra bir kez girilen bölümler internet yokken de açılır.
+- Telefonda ya da tablette tarayıcı menüsünden "Ana ekrana ekle" seçilirse uygulama gibi açılır.
