@@ -2007,7 +2007,7 @@ function vHome(){const k=K(),due=dueList().length;
  </div>${sahne3()}</div></section>
 <section class="band kbar"><div class="wrap"><div class="kidcard"><a class="kidav" href="#profil" aria-label="Oyuncuyu değiştir">${avHtml(k)}</a><div class="kidtx"><b>${esc(k.name)} oynuyor</b><span>${LVN[k.lvl-1]} düzeyi · ${k.stars} yıldız</span></div><div class="row"><a class="ghost sm" href="#profil">Değiştir</a><a class="ghost sm" href="#ilerleme">İlerleme</a></div>
  ${due?`<a class="duecard" href="#tekrar"><b>Tekrar zamanı!</b><span>${due} konu tekrar bekliyor. Birlikte çalışalım.</span></a>`:''}</div></div></section>
-<section class="band"><div class="wrap tiles">${TILES.map(t=>`<a class="tile${{sayilar:' w4',deneyler:' w2',muzik:' w2',veli:' w2'}[t.k]||''}" href="#${t.k}" style="--c:${t.c};${krs(t.k)}">${im3(t.k,'ti3')}<span class="tt">${t.n}</span><span class="ts">${t.d}</span></a>`).join('')}</div></section>
+<section class="band"><div class="wrap tiles">${TILES.map(t=>`<a class="tile${{sayilar:' w4',oyunlar:' w4',deneyler:' w2',muzik:' w2',veli:' w2'}[t.k]||''}" href="#${t.k}" style="--c:${t.c};${krs(t.k)}">${im3(t.k,'ti3')}<span class="tt">${t.n}</span><span class="ts">${t.d}</span></a>`).join('')}</div></section>
 <footer class="band"><div class="wrap"><p class="ftan">3–6 yaş çocuklar için oyunlar, deneyler, boyamalar ve yarışmalar. Okul öncesi programındaki alanlara göre hazırlandı.</p>Bu uygulama Millî Eğitim Bakanlığının resmî uygulaması değildir. Okul öncesi eğitim programındaki alanlar örnek alınarak öğretmenler ve veliler için hazırlanmıştır. Seslendirme, bilgisayarla üretilmiş doğal Türkçe sestir. Çocuk adları, fotoğraflar, yıldızlar ve cevaplar yalnızca bu cihazda tutulur; hiçbir yere gönderilmez.</div></footer>`}
 
 /* ---------- çocuk profilleri ---------- */
@@ -3041,16 +3041,16 @@ function vVeliEn(){
  <footer class="band"><div class="wrap">This is not an official app of the Turkish Ministry of National Education. It was made using the areas of the preschool programme as an example. The voices are natural, computer-made voices; the device’s robot voice is not used. If there is no sound on an iPhone or iPad, check the silent switch on the side and the volume. Children’s names, photos, stars and answers stay only on this device.</div></footer></div>`}
 
 /* ---------- yönlendirme ---------- */
-function render(keep){const y=window.scrollY,h=location.hash.slice(1);let html;clearT();langApply();
+function render(keep){const y=window.scrollY,h=location.hash.slice(1);let html;clearT();if(OY)OY.dur();langApply();
  if(h==='sayilar')html=vSay();else if(h==='sesler')html=EM()?vAbc():vSes();else if(h==='renkler')html=vRen();else if(h==='sekiller')html=vSek();
  else if(h==='deneyler')html=vDenList();else if(h==='bilim')html=vBilim();else if(h.startsWith('deney-')&&EORD.includes(h.slice(6)))html=vDen(h.slice(6));
  else if(h==='hareket')html=vHar();else if(h==='muzik')html=vMuz();else if(h==='veli')html=EM()?vVeliEn():vVeli();else if(h==='sanat')html=vSan();
  else if(h==='kavram')html=vKav();else if(h==='ben')html=vBen();else if(h==='dunya')html=vDun();else if(h==='guven')html=vGuv();else if(h==='zeka')html=vZeka();
- else if(h==='profil')html=vProfil();else if(h==='ilerleme')html=vIlerleme();else if(h==='tekrar')html=vTekrar();else html=firstRun()?vWelcome():vHome();
- app.innerHTML=html;const sk=h.startsWith('deney-')||h==='bilim'?'deneyler':h;document.body.style.setProperty('--sc',(TILES.find(x=>x.k===sk)||{c:'#2166c4'}).c);document.body.dataset.sec=sk||'home';document.body.classList.toggle('bol',!!ZM[sk]);document.body.style.setProperty('--zm',ZM[sk]||'#fff');initTrace();initPaint();initColor();decorate();const bb=$('#backb');if(bb)bb.hidden=!h;const bs=$('#app .mh h1')||(h&&$('#app h1'));if(h&&bs&&bs.textContent.trim()&&!$('.homeband')&&!$('.tiles')){const ad=EM()?(enT(bs.textContent)||bs.textContent):bs.textContent;document.title=ad.trim()+' – '+(EM()?'Starino':'Starino')}window.scrollTo(0,keep?y:0)}
+ else if(h==='oyunlar')html=OY.hub();else if(h.startsWith('oyun-')&&OY.var(h.slice(5)))html=OY.sayfa(h.slice(5));else if(h==='profil')html=vProfil();else if(h==='ilerleme')html=vIlerleme();else if(h==='tekrar')html=vTekrar();else html=firstRun()?vWelcome():vHome();
+ app.innerHTML=html;const sk=h.startsWith('oyun-')?'oyunlar':h.startsWith('deney-')||h==='bilim'?'deneyler':h;document.body.style.setProperty('--sc',(TILES.find(x=>x.k===sk)||{c:'#2166c4'}).c);document.body.dataset.sec=sk||'home';document.body.classList.toggle('bol',!!ZM[sk]);document.body.style.setProperty('--zm',ZM[sk]||'#fff');initTrace();initPaint();initColor();decorate();document.body.classList.toggle('oyna',!!$('#oys'));if($('#oys'))OY.ac(h);const bb=$('#backb');if(bb)bb.hidden=!h;const bs=$('#app .mh h1')||(h&&$('#app h1'));if(h&&bs&&bs.textContent.trim()&&!$('.homeband')&&!$('.tiles')){const ad=EM()?(enT(bs.textContent)||bs.textContent):bs.textContent;document.title=ad.trim()+' – '+(EM()?'Starino':'Starino')}window.scrollTo(0,keep?y:0)}
 /* geri düğmesi için gezinme geçmişi */
 const NAV=[];let navB=false,prevH=location.hash.slice(1);
-const parentOf=h=>h.startsWith('deney-')||h==='bilim'?'deneyler':h==='ilerleme'?'profil':'';
+const parentOf=h=>h.startsWith('deney-')||h==='bilim'?'deneyler':h.startsWith('oyun-')?'oyunlar':h==='ilerleme'?'profil':'';
 addEventListener('hashchange',()=>{const nh=location.hash.slice(1);if(!navB&&prevH!==nh){NAV.push(prevH);if(NAV.length>40)NAV.shift()}navB=false;prevH=nh;musStop();stopSay();G.ed=null;G.rst=0;if(location.hash!=='#tekrar'&&QZ.tekrar&&QZ.tekrar.i>=QZ.tekrar.list.length)QZ.tekrar=null;render(false)});
 
 /* ---------- eylemler ---------- */
@@ -5640,6 +5640,12 @@ trAdd([
 ["Bayramların anlamı yaşa uygun, kısa cümlelerle anlatılır. O gün geldiğinde kart çerçeveyle belirir. Dini bayramların tarihi her yıl değişir. Atatürk’ün fotoğrafını ve bayrağımızı sınıfta ya da evde gerçekten gösterin; bayramda birlikte bayrak asın, şiir okuyun.", "The holidays are explained in short sentences for this age. On the day itself the card has a frame around it. The dates of the religious holidays change every year. Show a real photo of Atatürk and a real flag at home or in class; put up flags and read a poem together on the day."],
 ["“Hayır de, uzaklaş, anlat” kuralını sakin bir sesle, korkutmadan, oyun gibi tekrar edin. Çocuğu kimseye sarılmaya ya da öpmeye zorlamayın. Bir şey anlatırsa sözünü kesmeden dinleyin, “İyi ki anlattın, senin suçun değil” deyin; ayrıntı için sıkıştırmayın. Şüpheniz varsa okul rehberlik servisine, Alo 183 Sosyal Destek Hattı’na, acil durumda 112’ye başvurun.", "Practise “say no, get away, tell” calmly, like a game, without scaring your child. Don’t make your child hug or kiss anyone. If your child tells you something, listen without interrupting and say “I’m glad you told me. It’s not your fault.” Don’t press for details. If you are worried, contact the school counsellor, the Alo 183 Social Support Line in Türkiye, or 112 in an emergency."]]);
 ENT.forEach(p=>{const f=p[1];if(typeof f==='function')p[1]=(...a)=>{const r=f(...a);return typeof r==='string'?r.replace(/Misafir/g,'Guest'):r}});
+/* ---------- Oyunlar bölümü (oyunlar.js) ---------- */
+const OY=window.OYUN({say,ac,osc,nz,chime,star,K,S,EM,LV,I,D3,VOW,ABCW,ATIK,KUTU,POTS,MIX,esc,head,later,render:k=>render(k)});
+Object.assign(A,OY.A);KR.oyunlar=['#ff7a1a'];ZM.oyunlar='#ffe9d2';SECN.oyunlar='Oyunlar';INTRO['oyunlar:']=OY.giris;
+TILES.splice(1,0,{k:'oyunlar',n:'Oyunlar',d:'Koş, zıpla, patlat, topla: 12 oyun ve karma oyun.',c:'#dd4510'});
+trAdd([['Oyunlar','Games'],['Koş, zıpla, patlat, topla: 12 oyun ve karma oyun.','Run, jump, pop and catch: 12 games and mixed games.'],['Koş, zıpla, patlat, topla! Bir oyun seç ya da karma oyuna bas.','Run, jump, pop and catch! Choose a game or tap mixed games.']]);
+if(window.__test)window.__OY=OY;
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S:{n:S.n,col:S.col,shp:S.shp,vow:S.vow,wn:S.wn,wv:S.wv,wsh:S.wsh,wcase:S.wcase,tab:S.tab,exp:S.exp},r:location.hash}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
